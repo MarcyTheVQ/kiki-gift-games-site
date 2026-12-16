@@ -1,10 +1,25 @@
+"use client";
+
+import { useState } from "react";
+import MonthPicker from "@/components/MonthPicker";
+import DayPicker from "@/components/DayPicker";
 import styles from "./page.module.scss";
 
-export default function Home() {
+const Home = () => {
+  const [month, setMonth] = useState<number | null>(null);
+
   return (
     <main className={styles.main}>
-      <h1>Hello World</h1>
-      <p>Kiki&apos;s 2026 gift games — coming soon.</p>
+      {month === null ? (
+        <>
+          <h1>Choose your birth month</h1>
+          <MonthPicker setMonth={setMonth} />
+        </>
+      ) : (
+        <DayPicker month={month} />
+      )}
     </main>
   );
-}
+};
+
+export default Home;
