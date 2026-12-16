@@ -31,7 +31,7 @@ const DayPicker = ({month}: DayPickerProps) => {
           margin: "0 auto",
         }}
       >
-        {daysList.map((day) => <Day key={`DayPicker-${month}-${day}`} day={day} />)}
+        {daysList.map((day) => <Day key={`DayPicker-${month}-${day}`} month={month} day={day} />)}
       </div>
     </div>
   );
