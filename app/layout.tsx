@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import Snowfall from "@/components/Snowfall";
 
 export const metadata: Metadata = {
   title: "Kiki's Gift Games",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><Snowfall />{children}</body>
     </html>
   );
 };
