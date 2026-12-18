@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function GameNotFound() {
+const GameNotFound = () => {
   return (
     <main style={{ fontFamily: "sans-serif", textAlign: "center", marginTop: "4rem" }}>
       <h1>Game Not Found</h1>
@@ -23,4 +23,6 @@ export default function GameNotFound() {
       </Link>
     </main>
   );
-}
+};
+
+export default GameNotFound;
