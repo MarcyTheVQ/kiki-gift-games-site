@@ -1,3 +1,5 @@
+@use "sass:math";
+
 @keyframes snowfall {
   0% {
     transform: translate3d(0, 0, 0);
@@ -21,8 +23,8 @@
 
 @for $i from 1 through 50 {
   .snowflake:nth-child(#{$i}) {
-    --size: #{random(5) * 0.2}vw; /* randomize size! */
-    left: #{random(100)}vw;
-    animation: snowfall #{5 + random(10)}s linear infinite;
+    --size: #{math.random(5) * 0.2}vw; /* randomize size! */
+    left: #{math.random(100)}vw;
+    animation: snowfall #{5 + math.random(10)}s linear infinite;
   }
 }

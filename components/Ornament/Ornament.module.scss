@@ -1,0 +1,86 @@
+// Variables
+$thread-top: #94a3b8;
+$thread-bottom: #e2e8f0;
+$gold-dark: #b45309;
+$gold-mid: #eab308;
+$gold-light: #fde047;
+$bauble-highlight: #ef4444;
+$bauble-base: #991b1b;
+$bauble-shadow: #450a0a;
+$bauble-size: 150px;
+
+.bauble-hanger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: gentle-sway 3.5s ease-in-out infinite alternate;
+
+  .thread {
+    width: 2px;
+    height: 110px;
+    background: linear-gradient(to bottom, $thread-top, $thread-bottom);
+  }
+
+  .ring {
+    width: 16px;
+    height: 16px;
+    border: 3px solid $gold-mid;
+    border-radius: 50%;
+    margin-bottom: -5px;
+  }
+
+  .crown {
+    width: 34px;
+    height: 18px;
+    background: linear-gradient(90deg, $gold-dark, $gold-light, $gold-dark);
+    border-radius: 4px 4px 2px 2px;
+    z-index: 2;
+  }
+
+  .sphere {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $bauble-size;
+    height: $bauble-size;
+    margin-top: -3px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 22%),
+      radial-gradient(circle at 35% 35%, $bauble-highlight 0%, $bauble-base 65%, $bauble-shadow 100%);
+    box-shadow:
+      inset -12px -12px 24px rgba(0, 0, 0, 0.5),
+      0 18px 30px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+
+    // Decorative gold band
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba($gold-dark, 0.8),
+        rgba($gold-light, 0.9),
+        rgba($gold-dark, 0.8)
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+@keyframes gentle-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}

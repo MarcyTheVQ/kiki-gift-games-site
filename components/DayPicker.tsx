@@ -4,16 +4,16 @@
 
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { MONTHS } from "@/lib/months";
 import Day from "./Day";
 import { useMemo } from "react";
 
 type DayPickerProps = {
   month: number;
+  setDay: (day: number) => void;
 };
 
-const DayPicker = ({month}: DayPickerProps) => {
+const DayPicker = ({month, setDay}: DayPickerProps) => {
 
   const daysList = useMemo(
     () => Array.from({ length: MONTHS[month].numDays }, (_, i) => i + 1),
@@ -25,13 +25,13 @@ const DayPicker = ({month}: DayPickerProps) => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(3rem, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
           gap: "0.5rem",
-          maxWidth: "30rem",
+          maxWidth: "64rem",
           margin: "0 auto",
         }}
       >
-        {daysList.map((day) => <Day key={`DayPicker-${month}-${day}`} month={month} day={day} />)}
+        {daysList.map((day) => <Day key={`DayPicker-${month}-${day}`} day={day} setDay={setDay} />)}
       </div>
     </div>
   );

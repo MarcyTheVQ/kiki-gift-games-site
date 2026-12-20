@@ -1,33 +1,36 @@
-import Link from "next/link";
-import { PICO8_PALETTE } from "../lib/pico8";
-import { getGameLink } from "../lib/games";
+import Ornament from "./Ornament/Ornament";
 
 type DayProps = {
-  month: number;
   day: number;
+  setDay: (day: number) => void;
 }
 
-const Day = ({ month, day }: DayProps) => {
-  const color = day % 2 === 0 ? PICO8_PALETTE.GREEN : PICO8_PALETTE.RED;
-
+const Day = ({ day, setDay }: DayProps) => {
   return (
-    <Link
-      href={getGameLink(month, day)}
+    <button
+      type="button"
+      onClick={() => setDay(day)}
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        aspectRatio: "1",
-        borderRadius: "50%",
-        background: color,
-        color: PICO8_PALETTE.BLACK,
-        fontWeight: "bold",
-        fontSize: "1.1rem",
-        textDecoration: "none",
+        border: "none",
+        padding: 0,
+        cursor: "pointer",
+        background: "none",
       }}
     >
-      {day}
-    </Link>
+      <Ornament>
+        <span
+          style={{
+            position: "relative",
+            zIndex: 1,
+            color: "white",
+            fontWeight: "bold",
+            fontSize: "2rem",
+          }}
+        >
+          {day}
+        </span>
+      </Ornament>
+    </button>
   );
 };
 
