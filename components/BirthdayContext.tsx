@@ -10,6 +10,7 @@ type BirthdayContextValue = {
   day: number | null;
   selectMonth: (month: number) => void;
   selectDay: (day: number) => void;
+  goHome: () => void;
 };
 
 const BirthdayContext = createContext<BirthdayContextValue | null>(null);
@@ -32,8 +33,14 @@ export const BirthdayProvider = ({ children }: { children: ReactNode }) => {
     setDay(null);
   };
 
+  const goHome = () => {
+    setMonth(null);
+    setDay(null);
+    router.push("/");
+  };
+
   return (
-    <BirthdayContext.Provider value={{ month, day, selectMonth, selectDay }}>
+    <BirthdayContext.Provider value={{ month, day, selectMonth, selectDay, goHome }}>
       {children}
     </BirthdayContext.Provider>
   );

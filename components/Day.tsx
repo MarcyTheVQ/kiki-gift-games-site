@@ -1,4 +1,5 @@
 import Ornament from "./Ornament/Ornament";
+import { PICO8_PALETTE } from "../lib/pico8";
 
 type DayProps = {
   day: number;
@@ -22,7 +23,7 @@ const Day = ({ day, setDay }: DayProps) => {
           style={{
             position: "relative",
             zIndex: 1,
-            color: "white",
+            color: PICO8_PALETTE.WHITE,
             fontWeight: "bold",
             fontSize: "1rem",
           }}

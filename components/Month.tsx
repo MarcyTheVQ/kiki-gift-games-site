@@ -1,4 +1,4 @@
-import { PICO8_PALETTE } from "../lib/pico8";
+import Present from "./Present/Present";
 
 type MonthProps = {
   name: string;
@@ -8,26 +8,19 @@ type MonthProps = {
 }
 
 const Month = ({ name, month, index, setMonth }: MonthProps) => {
-  const color = index % 2 === 0 ? PICO8_PALETTE.GREEN : PICO8_PALETTE.RED;
-
   return (
-    <div
+    <button
+      type="button"
       onClick={() => setMonth(month)}
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0.5rem 1rem",
-        borderRadius: "0.25rem",
-        background: color,
-        color: PICO8_PALETTE.BLACK,
-        fontWeight: "bold",
-        fontSize: "1.1rem",
+        border: "none",
+        padding: 0,
         cursor: "pointer",
+        background: "none",
       }}
     >
-      {name}
-    </div>
+      <Present index={index + 1}>{name}</Present>
+    </button>
   );
 };
 

@@ -1,4 +1,5 @@
 import { BIRTHDAY_GAMES } from "@/lib/games";
+import HomeButton from "@/components/HomeButton/HomeButton";
 import styles from "./page.module.scss";
 
 export const dynamicParams = false;
@@ -18,6 +19,7 @@ const Game = async ({ params }: { params: Promise<{ pid: string }> }) => {
 
   return (
     <main className={styles.main}>
+      <HomeButton />
       <div className={styles.frame}>
         <iframe
           src={`https://www.lexaloffle.com/bbs/widget.php?pid=${pid}`}

@@ -1,0 +1,32 @@
+$stroke: 2px;
+$head-size: 0.45em;
+
+.homeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.arrow {
+  position: relative;
+  width: 1em;
+  height: $stroke;
+  background-color: currentColor;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.1em;
+    width: $head-size;
+    height: $head-size;
+    border-left: $stroke solid currentColor;
+    border-bottom: $stroke solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+}

@@ -17,8 +17,10 @@ const MonthPicker = ({ setMonth }: MonthPickerProps) => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))",
-          gap: "0.5rem",
+          gridTemplateColumns: "repeat(auto-fill, minmax(9rem, 1fr))",
+          justifyItems: "center",
+          alignItems: "end",
+          gap: "1rem 0.5rem",
           maxWidth: "40rem",
           margin: "0 auto",
         }}
