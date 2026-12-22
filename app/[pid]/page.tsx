@@ -1,4 +1,5 @@
 import { BIRTHDAY_GAMES } from "@/lib/games";
+import styles from "./page.module.scss";
 
 export const dynamicParams = false;
 
@@ -16,13 +17,13 @@ const Game = async ({ params }: { params: Promise<{ pid: string }> }) => {
   const { pid } = await params;
 
   return (
-    <main>
+    <main className={styles.main}>
       <iframe
         src={`https://www.lexaloffle.com/bbs/widget.php?pid=${pid}`}
         allowFullScreen
         width="621"
         height="513"
-        style={{ border: "none", overflow: "hidden" }}
+        className={styles.game}
       />
     </main>
   );

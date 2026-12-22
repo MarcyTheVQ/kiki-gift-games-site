@@ -1,0 +1,15 @@
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.game {
+  flex-shrink: 0;
+  border: none;
+  overflow: hidden;
+}

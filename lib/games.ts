@@ -9,7 +9,16 @@ enum GameNames {
 
 export const BIRTHDAY_GAMES: Partial<Record<number, Record<number, string>>> = {
   [Month.JANUARY]: {
-    1: GameNames.BOOT_IT,
+    10: GameNames.CAT_PHONE,
+  },
+  [Month.MARCH]: {
+    2: GameNames.SPECTRA,
+  },
+  [Month.APRIL]: {
+    27: GameNames.PONG,
+  },
+  [Month.JULY]: {
+    27: GameNames.BOOT_IT,
   },
 };
 
