@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
-import { useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { getGame } from "@/lib/games";
 import type { ReactNode } from "react";
 
@@ -17,8 +17,16 @@ const BirthdayContext = createContext<BirthdayContextValue | null>(null);
 
 export const BirthdayProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const [month, setMonth] = useState<number | null>(null);
   const [day, setDay] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setMonth(null);
+      setDay(null);
+    }
+  }, [pathname]);
 
   const selectMonth = (picked: number) => {
     setMonth(picked);
@@ -29,8 +37,6 @@ export const BirthdayProvider = ({ children }: { children: ReactNode }) => {
     setDay(picked);
     const game = getGame(month, picked);
     router.push(game ? `/${game}` : "/game-not-found");
-    setMonth(null);
-    setDay(null);
   };
 
   const goHome = () => {
