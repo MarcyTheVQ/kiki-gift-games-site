@@ -25,9 +25,9 @@ const DayPicker = ({month, setDay}: DayPickerProps) => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(4rem, 1fr))",
           gap: "0.5rem",
-          maxWidth: "64rem",
+          maxWidth: "36rem",
           margin: "0 auto",
         }}
       >

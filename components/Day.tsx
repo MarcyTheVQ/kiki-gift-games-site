@@ -17,14 +17,14 @@ const Day = ({ day, setDay }: DayProps) => {
         background: "none",
       }}
     >
-      <Ornament>
+      <Ornament index={day}>
         <span
           style={{
             position: "relative",
             zIndex: 1,
             color: "white",
             fontWeight: "bold",
-            fontSize: "2rem",
+            fontSize: "1rem",
           }}
         >
           {day}
