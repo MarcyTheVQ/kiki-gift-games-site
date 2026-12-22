@@ -13,10 +13,15 @@
   flex-shrink: 0;
   width: var(--frame-size);
   height: var(--frame-size);
+  overflow: hidden;
 }
 
+// The PICO-8 widget pins its player top-left at 95% of the iframe width,
+// so oversize the iframe and let .frame clip the unused right/bottom edge.
 .game {
   display: block;
+  width: calc(var(--frame-size) / 0.95);
+  height: calc(var(--frame-size) / 0.95);
   border: none;
   overflow: hidden;
 }
