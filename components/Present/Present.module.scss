@@ -5,7 +5,7 @@ $ribbon-width: 12px;
 $lid-overhang: 6px;
 $box-width: 110px;
 $lid-height: 14px;
-$box-height: $box-width + 2 * $lid-overhang - $lid-height;
+$box-height: 60px;
 $lid-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
 
 @mixin ribbon {
