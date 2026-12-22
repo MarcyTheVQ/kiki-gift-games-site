@@ -3,7 +3,9 @@ $green: #00e756;
 $gold: #ffec27;
 $ribbon-width: 12px;
 $lid-overhang: 6px;
-$box-width: 8rem;
+$box-width: 110px;
+$lid-height: 14px;
+$box-height: $box-width + 2 * $lid-overhang - $lid-height;
 $lid-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
 
 @mixin ribbon {
@@ -25,7 +27,7 @@ $lid-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
 
 .lid {
   position: relative;
-  height: 14px;
+  height: $lid-height;
   border-radius: 2px;
   box-shadow: $lid-shadow;
 
@@ -41,8 +43,8 @@ $lid-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
   align-items: center;
   justify-content: center;
   width: $box-width;
+  height: $box-height;
   margin: 0 $lid-overhang;
-  padding: 0.75rem 0;
   box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.15);
 
   &::before {
