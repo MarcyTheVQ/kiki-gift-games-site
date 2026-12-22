@@ -18,13 +18,15 @@ const Game = async ({ params }: { params: Promise<{ pid: string }> }) => {
 
   return (
     <main className={styles.main}>
-      <iframe
-        src={`https://www.lexaloffle.com/bbs/widget.php?pid=${pid}`}
-        allowFullScreen
-        width="621"
-        height="513"
-        className={styles.game}
-      />
+      <div className={styles.frame}>
+        <iframe
+          src={`https://www.lexaloffle.com/bbs/widget.php?pid=${pid}`}
+          allowFullScreen
+          width="100%"
+          height="100%"
+          className={styles.game}
+        />
+      </div>
     </main>
   );
 };

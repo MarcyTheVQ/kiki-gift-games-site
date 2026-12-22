@@ -8,8 +8,15 @@
   height: 100vh;
 }
 
-.game {
+.frame {
+  --frame-size: min(640px, 95vw, 95vh);
   flex-shrink: 0;
+  width: var(--frame-size);
+  height: var(--frame-size);
+}
+
+.game {
+  display: block;
   border: none;
   overflow: hidden;
 }
