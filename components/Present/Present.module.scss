@@ -1,74 +1,21 @@
-$red: #ff004d;
-$green: #00e756;
-$gold: #ffec27;
-$ribbon-width: 12px;
-$lid-overhang: 6px;
-$box-width: 110px;
-$lid-height: 14px;
-$box-height: 60px;
-$lid-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
-
-@mixin ribbon {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: $ribbon-width;
-  transform: translateX(-50%);
-  background-color: $gold;
-}
-
 .present {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  position: relative;
+  width: 160px;
+  height: 160px;
 }
 
-.lid {
-  position: relative;
-  height: $lid-height;
-  border-radius: 2px;
-  box-shadow: $lid-shadow;
-
-  &::before {
-    @include ribbon;
-    box-shadow: $lid-shadow;
-  }
+.sprite {
+  display: block;
 }
 
-.box {
-  position: relative;
+// Centered on the box body (sprite rows 6-15)
+.label {
+  position: absolute;
+  inset: 60px 0 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: $box-width;
-  height: $box-height;
-  margin: 0 $lid-overhang;
-  box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.15);
-
-  &::before {
-    @include ribbon;
-  }
-}
-
-.label {
-  position: relative;
-  z-index: 1;
   font-weight: bold;
   font-size: 1.1rem;
-}
-
-.red {
-  .lid,
-  .box {
-    background-color: $red;
-  }
-}
-
-.green {
-  .lid,
-  .box {
-    background-color: $green;
-  }
 }
