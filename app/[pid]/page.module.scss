@@ -27,3 +27,15 @@
   border: none;
   overflow: hidden;
 }
+
+@media (max-width: 640px) {
+  .frame {
+    width: 95vw;
+    height: calc(95vh - 4rem);
+  }
+
+  .game {
+    width: 100%;
+    height: 100%;
+  }
+}
