@@ -33,17 +33,27 @@
 }
 
 @media (max-width: 640px) {
+  .main {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    height: 100dvh;
+    padding-top: 1rem;
+    box-sizing: border-box;
+  }
+
   .header {
     width: 95vw;
   }
 
   .frame {
-    width: 95vw;
-    height: calc(95vh - 6rem);
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100vw;
+    height: auto;
   }
 
   .game {
-    width: calc(95vw / 0.95);
+    width: calc(100vw / 0.95);
     height: 100%;
   }
 }
