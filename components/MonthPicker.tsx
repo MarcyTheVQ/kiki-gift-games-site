@@ -21,7 +21,7 @@ const MonthPicker = ({ setMonth }: MonthPickerProps) => {
           justifyItems: "center",
           alignItems: "end",
           gap: "1rem 0.5rem",
-          maxWidth: "40rem",
+          maxWidth: "44rem",
           margin: "0 auto",
         }}
       >

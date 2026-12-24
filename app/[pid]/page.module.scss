@@ -12,19 +12,10 @@
 
 .frame {
   --frame-size: min(640px, 95vw, calc(95vh - 4rem));
-  --frame-height: var(--frame-size);
   flex-shrink: 0;
   width: var(--frame-size);
-  height: var(--frame-height);
+  height: var(--frame-size);
   overflow: hidden;
-}
-
-// On touch devices the PICO-8 widget renders on-screen controls below the
-// player, so double the height, capped so the whole frame stays on screen.
-@media (pointer: coarse) {
-  .frame {
-    --frame-height: min(calc(var(--frame-size) * 2), 100vh);
-  }
 }
 
 // The PICO-8 widget pins its player top-left at 95% of the iframe width,
@@ -32,7 +23,7 @@
 .game {
   display: block;
   width: calc(var(--frame-size) / 0.95);
-  height: calc(var(--frame-height) / 0.95);
+  height: calc(var(--frame-size) / 0.95);
   border: none;
   overflow: hidden;
 }
