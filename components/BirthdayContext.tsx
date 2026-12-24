@@ -36,7 +36,13 @@ export const BirthdayProvider = ({ children }: { children: ReactNode }) => {
     if (month === null) return;
     setDay(picked);
     const game = getGame(month, picked);
-    router.push(game ? `/${game.pid}` : "/game-not-found");
+    if (!game) {
+      router.push("/game-not-found");
+    } else if (window.matchMedia("(pointer: coarse)").matches) {
+      window.location.assign(`https://www.lexaloffle.com/bbs/?pid=${game.pid}`);
+    } else {
+      router.push(`/${game.pid}`);
+    }
   };
 
   const goHome = () => {
