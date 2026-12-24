@@ -1,4 +1,5 @@
 .main {
+  --frame-size: min(640px, 95vw, calc(95vh - 5rem));
   position: relative;
   z-index: 1;
   display: flex;
@@ -10,8 +11,11 @@
   height: 100vh;
 }
 
+.header {
+  width: var(--frame-size);
+}
+
 .frame {
-  --frame-size: min(640px, 95vw, calc(95vh - 4rem));
   flex-shrink: 0;
   width: var(--frame-size);
   height: var(--frame-size);
@@ -29,13 +33,17 @@
 }
 
 @media (max-width: 640px) {
+  .header {
+    width: 95vw;
+  }
+
   .frame {
     width: 95vw;
-    height: calc(95vh - 4rem);
+    height: calc(95vh - 6rem);
   }
 
   .game {
-    width: 100%;
+    width: calc(95vw / 0.95);
     height: 100%;
   }
 }

@@ -2,9 +2,8 @@
 
 import MonthPicker from "@/components/MonthPicker";
 import DayPicker from "@/components/DayPicker";
-import HomeButton from "@/components/HomeButton/HomeButton";
+import PageHeader from "@/components/PageHeader/PageHeader";
 import { useBirthday } from "@/components/BirthdayContext";
-import { PICO8_PALETTE } from "@/lib/pico8";
 import styles from "./page.module.scss";
 
 const Home = () => {
@@ -14,16 +13,17 @@ const Home = () => {
     <main className={styles.main}>
       {month === null ? (
         <>
-          <h1 className={styles.title} style={{ color: PICO8_PALETTE.LIGHT_GRAY }}>Choose your birth month</h1>
+          <div className={styles.header}>
+            <PageHeader title="Choose your birth month" showBack={false} />
+          </div>
           <MonthPicker setMonth={selectMonth} />
         </>
       ) : (
         <>
-          <h1 className={styles.title} style={{ color: PICO8_PALETTE.LIGHT_GRAY }}>Choose your birth day</h1>
-          <DayPicker month={month} setDay={selectDay} />
-          <div style={{ marginTop: "1.5rem" }}>
-            <HomeButton />
+          <div className={styles.header}>
+            <PageHeader title="Choose your birth day" />
           </div>
+          <DayPicker month={month} setDay={selectDay} />
         </>
       )}
     </main>

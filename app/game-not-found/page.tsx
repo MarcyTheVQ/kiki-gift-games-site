@@ -1,13 +1,12 @@
-import HomeButton from "@/components/HomeButton/HomeButton";
+import PageHeader from "@/components/PageHeader/PageHeader";
 
 const GameNotFound = () => {
   return (
     <main style={{ fontFamily: "sans-serif", textAlign: "center", marginTop: "4rem" }}>
-      <h1>Game Not Found</h1>
-      <p>No game exists for that birthday yet.</p>
-      <div style={{ marginTop: "1rem" }}>
-        <HomeButton />
+      <div style={{ paddingInline: "1rem" }}>
+        <PageHeader title="Game Not Found" />
       </div>
+      <p>No game exists for that birthday yet.</p>
     </main>
   );
 };

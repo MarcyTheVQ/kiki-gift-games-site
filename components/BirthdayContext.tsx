@@ -36,7 +36,7 @@ export const BirthdayProvider = ({ children }: { children: ReactNode }) => {
     if (month === null) return;
     setDay(picked);
     const game = getGame(month, picked);
-    router.push(game ? `/${game}` : "/game-not-found");
+    router.push(game ? `/${game.pid}` : "/game-not-found");
   };
 
   const goHome = () => {
