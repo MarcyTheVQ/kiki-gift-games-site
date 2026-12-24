@@ -24,7 +24,6 @@ const Game = async ({ params }: { params: Promise<{ pid: string }> }) => {
         <iframe
           src={`https://www.lexaloffle.com/bbs/widget.php?pid=${pid}`}
           allowFullScreen
-          allow="autoplay; fullscreen"
           className={styles.game}
         />
       </div>
