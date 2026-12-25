@@ -10,6 +10,7 @@ const GAMES = {
   SPECTRA: { pid: "project_spectra", displayName: "Project Spectra" },
   PONG: { pid: "pongtheanimation", displayName: "Pong: The Animation" },
   CAT_PHONE: { pid: "cat_phone", displayName: "Cat Phone" },
+  CATS_VS_BATS: { pid: "cats_vs_bats", displayName: "Cats vs Bats" },
 } satisfies Record<string, Game>;
 
 export const BIRTHDAY_GAMES: Partial<Record<number, Record<number, Game>>> = {
@@ -24,6 +25,10 @@ export const BIRTHDAY_GAMES: Partial<Record<number, Record<number, Game>>> = {
   },
   [Month.JULY]: {
     27: GAMES.BOOT_IT,
+  },
+  [Month.AUGUST]: {
+    11: GAMES.CATS_VS_BATS,
+    14: GAMES.CATS_VS_BATS,
   },
 };
 
